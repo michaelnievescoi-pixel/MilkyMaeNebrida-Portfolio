@@ -1,226 +1,215 @@
-:root{
-  --primary:#E4388E;
-  --secondary:#FF69B4;
-  --light:#FFC0CB;
-  --dark:#4a0d2b; 
-  --white:#ffffff;
-  --gray:#e5e7eb;
+:root {
+  --primary: #E4388E;
+  --secondary: #FF69B4;
+  --light-grad: linear-gradient(135deg, #ffdee9 0%, #E4388E 100%);
+  --dark-grad: linear-gradient(135deg, #2b0b1a 0%, #E4388E 50%, #bd2d75 100%);
+  --white: #ffffff;
+  --dark: #4a0d2b;
+  --gray: #e5e7eb;
 }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:'Poppins',sans-serif;
+/* Global Styles */
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
-body{
-  background:var(--light);
-  color:var(--dark);
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--light-grad);
+  background-attachment: fixed; /* Keeps gradient still while scrolling */
+  color: var(--dark);
+  transition: 0.5s ease;
 }
 
-/* HEADER */
-header{
-  background:var(--primary);
-  position:sticky;
-  top:0;
-  z-index:1000;
+/* Fix the "View My Work" Button styling */
+.view-work-btn {
+    display: inline-block; /* Makes the button honor padding */
+    text-decoration: none; /* Removes the ugly blue underline */
+    
+    background: transparent; /* No solid background until hover */
+    color: var(--dark); /* Uses your deep purple/dark text color */
+    
+    padding: 12px 30px; /* Gives the button good internal spacing */
+    border-radius: 25px; /* Creates modern, fully rounded edges */
+    
+    /* Recreates the solid neon pink border from your reference image */
+    border: 3px solid #E4388E; 
+    
+    font-weight: 500;
+    transition: 0.3s; /* Makes the hover effect smooth */
 }
 
-.navbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 40px;
+/* Add the hover effect for interactivity */
+.view-work-btn:hover {
+    background: #E4388E; /* Button fills with pink on hover */
+    color: white; /* Text changes to white for contrast */
+    
+    /* This creates the exact "glow" effect seen in your reference images */
+    box-shadow: 0 0 20px rgba(228, 56, 142, 0.7); 
+    
+    transform: translateY(-3px); /* Lifts the button slightly on hover */
 }
 
-.nav-links{
-  list-style:none;
-  display:flex;
-  gap:20px;
+/* Dark Theme Toggle Overrides */
+.dark-theme {
+  background: var(--dark-grad);
+  background-attachment: fixed;
+  color: #f8f9fa;
+  --white: #2d2d2d;
+  --dark: #f8f9fa;
 }
 
-.nav-links a{
-  text-decoration:none;
-  color:var(--white);
-  font-weight:500;
+/* Header & Navbar */
+header {
+  background: rgba(228, 56, 142, 0.8);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0; z-index: 1000;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* HERO */
-.hero{
-  height:90vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  background:linear-gradient(120deg, var(--light), var(--secondary));
-  color:var(--dark);
+.navbar {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 0 40px;
 }
 
-.hero button{
-  margin-top:20px;
-  padding:10px 20px;
-  border:none;
-  background:var(--primary);
-  color:var(--white);
-  cursor:pointer;
+.nav-links { list-style: none; display: flex; gap: 20px; }
+.nav-links a { text-decoration: none; color: white; font-weight: 500; transition: 0.3s; }
+.nav-links a:hover { color: var(--dark); }
+
+.menu-controls { display: flex; align-items: center; gap: 15px; }
+
+.theme-btn {
+  padding: 6px 12px; border-radius: 5px;
+  border: 1px solid white; background: transparent;
+  color: white; cursor: pointer;
 }
 
-/* SECTIONS */
-section{
-  padding:60px 10%;
+/* Hero Section */
+.hero {
+  height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
 }
 
-/* ABOUT */
-.about-container{
-  display:flex;
-  align-items:center;
-  gap:40px;
+.hero-img {
+  width: 180px; height: 180px; border-radius: 50%;
+  object-fit: cover; border: 5px solid white; margin-bottom: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
-.about-container img{
-  width:200px;
-  border-radius:50%;
+.hero-socials { display: flex; gap: 15px; margin-bottom: 25px; }
+.social-icon {
+  width: 45px; height: 45px; border-radius: 50%;
+  border: 2px solid white; color: white;
+  display: flex; justify-content: center; align-items: center;
+  text-decoration: none; transition: 0.3s;
 }
 
-/* SKILLS */
-.skill{
-  margin:20px 0;
+.social-icon:hover {
+  background: white; color: #4dd0e1;
+  box-shadow: 0 0 15px rgba(77, 208, 225, 0.8);
+  transform: translateY(-3px);
 }
 
-.progress{
-  background:var(--gray);
-  height:10px;
-  border-radius:10px;
+/* About Section */
+#about { padding: 100px 10%; }
+
+.about-flex-container {
+  display: flex; align-items: center; justify-content: center;
+  gap: 60px; flex-wrap: wrap;
 }
 
-.progress-bar{
-  background:var(--primary);
-  height:8px;
-  width:0;
-  border-radius:10px;
+.about-image-wrapper { flex-shrink: 0; width: 320px; height: 320px; }
+
+.circle-profile-img {
+  width: 100%; height: 100%; object-fit: cover;
+  border-radius: 50%; border: 7px solid var(--white);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: 0.4s;
 }
 
-/* PROJECTS */
-.project-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:30px;
+.dark-theme .circle-profile-img {
+  border-color: #fc98eb;
+  box-shadow: 0 10px 30px rgba(233, 57, 174, 0.5);
 }
 
-.project-card{
-  background:var(--white);
-  padding:20px;
-  border-radius:10px;
-  text-align:center;
-  box-shadow:0 5px 10px rgba(0,0,0,0.1);
-  color:var(--dark);
-  border:2px solid var(--primary);
+.about-text-content {
+  flex: 1; max-width: 600px; text-align: left;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 30px; border-radius: 20px;
+  backdrop-filter: blur(10px);
 }
 
-.project-card img{
-  width:100%;
-  border-radius:10px;
+.accent-text { color: #f15ca2; font-weight: bold; }
+.about-text-content h3 { font-size: 1.8rem; margin-bottom: 15px; }
+.about-text-content p { line-height: 1.8; margin-bottom: 25px; }
+
+.read-more-btn {
+  display: inline-block; padding: 10px 30px;
+  background: #4dd0e1; color: white;
+  border-radius: 25px; text-decoration: none;
+  font-weight: bold; transition: 0.3s;
 }
 
-/* BUTTONS */
-button{
-  padding:10px;
-  background:var(--primary);
-  border:none;
-  color:var(--white);
-  cursor:pointer;
+/* Skills & Projects */
+section { padding: 80px 10%; }
+
+.progress { background: var(--gray); height: 12px; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+.progress-bar { background: var(--primary); height: 100%; width: 0; transition: 1.5s; }
+
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+
+.project-card {
+  background: var(--white); padding: 20px; border-radius: 15px;
+  text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.project-card:hover { transform: translateY(-10px); }
+.project-card img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+
+/* Contact Section */
+#contact { padding: 100px 10%; }
+
+.contact-header { text-align: center; margin-bottom: 50px; }
+.contact-header h2 span { color: var(--primary); }
+
+.contact-info-centered {
+  display: flex; flex-direction: column; gap: 25px;
+  width: 100%; max-width: 500px; margin: 0 auto;
 }
 
-.resume-btn{
-  display:inline-block;
-  margin-top:20px;
-  padding:12px 30px;
-  background:var(--primary);
-  color:var(--white);
-  text-decoration:none;
+.info-item {
+  display: flex; align-items: center; gap: 20px;
+  background: var(--white); padding: 20px 30px;
+  border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-#contact {
-    display: flex;
-    justify-content: center;
-    padding: 60px 20px;
-    background-color: #f7c7d1; /* Very light pink background for the section */
+.info-item:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+.info-item i {
+  font-size: 1.5rem; color: var(--primary);
+  background: rgba(228, 56, 142, 0.1);
+  width: 55px; height: 55px; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
 }
 
-.contact-card {
-    background: rgb(255, 255, 255);
-    padding: 40px;
-    border-radius: 20px; /* Rounder corners for a softer look */
-    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3); /* Soft pink shadow */
-    max-width: 500px;
-    width: 100%;
-    text-align: center;
-    border: 2px solid #ffb6c1; /* Light pink border */
+/* Footer & Buttons */
+.resume-btn {
+  display: inline-block; background: var(--primary);
+  color: white; padding: 15px 35px; border-radius: 30px;
+  text-decoration: none; font-weight: bold; margin-top: 20px;
+  transition: 0.3s;
 }
+.resume-btn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(228, 56, 142, 0.4); }
 
-h2 {
-    color: #d63384; /* Deep pink for the title */
-    margin-bottom: 10px;
-}
+footer { text-align: center; padding: 30px; background: rgba(0,0,0,0.2); color: white; }
 
-.subtitle {
-    color: #f06292; /* Medium pink for the subtitle */
-    margin-bottom: 30px;
-}
-
-.contact-details {
-    text-align: left;
-    display: inline-block;
-}
-
-.detail-item {
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-    line-height: 1.6;
-}
-
-.detail-item strong {
-    display: block;
-    color: #ad1457; /* Darker pink for labels */
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-.fb-link {
-    display: inline-block;
-    margin-top: 5px;
-    color: #d63384; /* Deep pink for the link */
-    text-decoration: none;
-    font-weight: bold;
-    background: #f8cfd7;
-    padding: 5px 12px;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-}
-
-.fb-link:hover {
-    background-color: #d63384;
-    color: white;
-    text-decoration: none;
-}
-
-
-input, textarea{
-  padding:10px;
-  border:1px solid var(--primary);
-}
-
-/* FOOTER */
-footer{
-  text-align:center;
-  padding:20px;
-  background:var(--primary);
-  color:var(--white);
-}
-
-#topBtn{
-  margin-top:10px;
+#topBtn {
+  padding: 8px 15px; background: var(--white);
+  color: var(--primary); border: none; border-radius: 5px;
+  cursor: pointer; margin-top: 10px;
 }

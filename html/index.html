@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <title>My Portfolio</title>
-
-        <link rel="stylesheet" href="../css/style.css">
-        <link rel="stylesheet" href="../css/responsive.css">
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milky Mae | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../reponsive/responsiveness.css">
+</head>
 <body>
+
 <header>
     <nav class="navbar">
         <h2 class="logo">MyPortfolio</h2>
@@ -21,169 +22,124 @@
             <li><a href="#resume">Resume</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
+        
+        <div class="menu-controls">
+            <button id="darkModeToggle" class="theme-btn">🌙 Dark Mode</button>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
-
     </nav>
 </header>
 
 <main>
-
-    
-
     <section id="home" class="hero">
-        <img class="logo" src="milky.jfif" height="200px" width="150px">
-
+        <img class="hero-img" src="milky.jfif" alt="Milky Mae">
         <h1>Hello I'm <span>Milky Mae Custodio</span></h1>
-
         <p>Aspiring Web Developer | Creative Thinker</p>
 
-        <button onclick="scrollToSection('projects')">View My Work</button>
+        <div class="hero-socials">
+            <a href="https://www.facebook.com/share/18hZ9KpJBv/" target="_blank" class="social-icon">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/milky_nebrida?igsh=cTFkN3I0eDAzYzU5" target="_blank" class="social-icon">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
 
+        <button class="view-work-btn" onclick="scrollToSection('projects')">View My Work</button>
     </section>
-
 
     <section id="about">
-
-        <h2>About Me</h2>
-            <div class="about-container">
-
-        <p>
-            I am a friendly and approachable person. 
-            I enjoy communicating with people specially to those I know bringing positive attitude and good in every interaction
-        </p>
-
-
-    </div>
-
-    </div>
-
+        <div class="about-flex-container">
+            <div class="about-image-wrapper">
+                <img src="milky.jfif" alt="Milky Mae" class="circle-profile-img">
+            </div>
+            <div class="about-text-content">
+                <h2>About <span class="accent-text">Me</span></h2>
+                <p>
+                    I am a friendly and approachable person. I enjoy communicating with people, especially those I know, bringing a positive attitude and goodness to every interaction. I am passionate about creating clean, responsive, and user-friendly web experiences.
+                </p>
+            </div>
+        </div>
     </section>
-
-    
 
     <section id="skills">
-
-        <h2>Skills</h2>
-
-        <div class="skill">
-
-            <p>HTML</p>
-            <div class="progress">
-                <div class="progress-bar" data-width="90%"></div>
+        <h2 class="section-title">Skills</h2>
+        <div class="skill-list">
+            <div class="skill">
+                <p>HTML</p>
+                <div class="progress"><div class="progress-bar" data-width="90%"></div></div>
             </div>
-
+            <div class="skill">
+                <p>CSS</p>
+                <div class="progress"><div class="progress-bar" data-width="85%"></div></div>
+            </div>
+            <div class="skill">
+                <p>JavaScript</p>
+                <div class="progress"><div class="progress-bar" data-width="80%"></div></div>
+            </div>
         </div>
-
-    <div class="skill">
-
-        <p>CSS</p>
-        <div class="progress">
-            <div class="progress-bar" data-width="85%"></div>
-        </div>
-
-    </div>
-
-    <div class="skill">
-
-        <p>JavaScript</p>
-        <div class="progress">
-            <div class="progress-bar" data-width="80%"></div>
-        </div>
-    </div>
-
     </section>
-
-    
-
 
     <section id="projects">
-
-    <h2>Projects</h2>
-
-    <div class="project-grid">
-
-    <div class="project-card">
-
-    <img src="images/project1.png">
-
-
-    <a href="#">View Project</a>
-
-    </div>
-
-    <div class="project-card">
-
-    <img src="images/project2.png">
-
-
-    <a href="#">View Project</a>
-
-    </div>
-
-    <div class="project-card">
-
-    <img src="images/project3.png">
-
-
-    <a href="#">View Project</a>
-
-    </div>
-
-    </div>
-
-    </section>
-
-    
-
-    <section id="resume">
-
-    <h2>Resume</h2>
-
-    <a href="C:/Users/User/OneDrive/Desktop/Custodio Portfolio/html/COV.jfif " download class="resume-btn">Download Resume</a>
-
-    </section>
-
-
-<section id="contact">
-    <div class="contact-card">
-        <h2>Contact Me</h2>
-        <p class="subtitle">Feel free to reach out via any of the platforms below:</p>
-        
-        <div class="contact-details">
-            <div class="detail-item">
-                <strong>Phone:</strong> 
-                <span>+1 (234) 567-890</span>
+        <h2 class="section-title">Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="../images/project1.png" alt="Project 1">
+                <a href="#" class="project-link">View Project</a>
             </div>
-            
-            <div class="detail-item">
-                <strong>Address:</strong> 
-                <span>123 Digital Avenue, Tech City, 54321</span>
-            </div>
-            
-            <div class="detail-item">
-                <strong>Facebook:</strong> 
-                <a href="https://facebook.com/yourusername" target="_blank" class="fb-link">Visit My Profile</a>
+            <div class="project-card">
+                <img src="../images/project2.png" alt="Project 2">
+                <a href="#" class="project-link">View Project</a>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
+    <section id="resume">
+        <h2 class="section-title">Resume</h2>
+        <a href="../COV.jfif" download class="resume-btn">Download Resume</a>
+    </section>
+
+    <section id="contact">
+        <div class="contact-header">
+            <h2>Get In <span>Touch</span></h2>
+        </div>
+        <div class="contact-container-simple">
+            <div class="contact-info-centered">
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="details">
+                        <h4>Mobile Number</h4>
+                        <p>+63 912 345 6789</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="details">
+                        <h4>Email Address</h4>
+                        <p>milkymae@example.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="details">
+                        <h4>Location</h4>
+                        <p>Manila, Philippines</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer>
-
-<p>© 2026 Milky Mae Custodio| Portfolio Website</p>
-
-<button id="topBtn">Back to Top</button>
-
+    <p>© 2026 Milky Mae Custodio | Portfolio Website</p>
+    <button id="topBtn">Back to Top</button>
 </footer>
 
-<script src="js/script.js"></script>
-
+<script src="../script/script.js"></script>
 </body>
-
 </html>
