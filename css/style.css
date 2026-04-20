@@ -1,0 +1,226 @@
+:root{
+  --primary:#E4388E;
+  --secondary:#FF69B4;
+  --light:#FFC0CB;
+  --dark:#4a0d2b; 
+  --white:#ffffff;
+  --gray:#e5e7eb;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:var(--light);
+  color:var(--dark);
+}
+
+/* HEADER */
+header{
+  background:var(--primary);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--white);
+  font-weight:500;
+}
+
+/* HERO */
+.hero{
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(120deg, var(--light), var(--secondary));
+  color:var(--dark);
+}
+
+.hero button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  background:var(--primary);
+  color:var(--white);
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+  padding:60px 10%;
+}
+
+/* ABOUT */
+.about-container{
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+
+.about-container img{
+  width:200px;
+  border-radius:50%;
+}
+
+/* SKILLS */
+.skill{
+  margin:20px 0;
+}
+
+.progress{
+  background:var(--gray);
+  height:10px;
+  border-radius:10px;
+}
+
+.progress-bar{
+  background:var(--primary);
+  height:8px;
+  width:0;
+  border-radius:10px;
+}
+
+/* PROJECTS */
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.project-card{
+  background:var(--white);
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+  color:var(--dark);
+  border:2px solid var(--primary);
+}
+
+.project-card img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* BUTTONS */
+button{
+  padding:10px;
+  background:var(--primary);
+  border:none;
+  color:var(--white);
+  cursor:pointer;
+}
+
+.resume-btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 30px;
+  background:var(--primary);
+  color:var(--white);
+  text-decoration:none;
+}
+
+#contact {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+    background-color: #f7c7d1; /* Very light pink background for the section */
+}
+
+.contact-card {
+    background: rgb(255, 255, 255);
+    padding: 40px;
+    border-radius: 20px; /* Rounder corners for a softer look */
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3); /* Soft pink shadow */
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    border: 2px solid #ffb6c1; /* Light pink border */
+}
+
+h2 {
+    color: #d63384; /* Deep pink for the title */
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #f06292; /* Medium pink for the subtitle */
+    margin-bottom: 30px;
+}
+
+.contact-details {
+    text-align: left;
+    display: inline-block;
+}
+
+.detail-item {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.detail-item strong {
+    display: block;
+    color: #ad1457; /* Darker pink for labels */
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.fb-link {
+    display: inline-block;
+    margin-top: 5px;
+    color: #d63384; /* Deep pink for the link */
+    text-decoration: none;
+    font-weight: bold;
+    background: #f8cfd7;
+    padding: 5px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.fb-link:hover {
+    background-color: #d63384;
+    color: white;
+    text-decoration: none;
+}
+
+
+input, textarea{
+  padding:10px;
+  border:1px solid var(--primary);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:var(--primary);
+  color:var(--white);
+}
+
+#topBtn{
+  margin-top:10px;
+}
